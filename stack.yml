@@ -4,8 +4,8 @@
 # Description: Spoke module manifest for music streaming and library management
 # Author: Matt Barham
 # Created: 2026-02-13
-# Modified: 2026-04-21
-# Version: 1.0.1
+# Modified: 2026-12-01
+# Version: 2.0.0
 # Host: Your Server
 # ==============================================================================
 # Type: Module Manifest
@@ -54,11 +54,7 @@ env:
     - PICARD_BROWSER_PORT
     - MUSIC_DIR
 
-secrets:
-  - name: last_fm_api_key
-    required: true
-  - name: last_fm_shared_secret
-    required: true
+secrets: []
 
 health:
   - service: navidrome
