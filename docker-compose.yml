@@ -4,8 +4,8 @@
 # Description: Music streaming and library management
 # Author: Matt Barham
 # Created: 2026-02-13
-# Modified: 2026-04-21
-# Version: 1.0.1
+# Modified: 2026-12-01
+# Version: 2.0.0
 # Host: Your Server
 # ==============================================================================
 # Component: module: music
@@ -54,14 +54,6 @@ networks:
   troxy:
     external: true
 
-############################# SECRETS
-
-secrets:
-  last_fm_api_key:
-    file: ${SECRETS_DIR}/media/last_fm_api_key
-  last_fm_shared_secret:
-    file: ${SECRETS_DIR}/media/last_fm_shared_secret
-
 ############################# SERVICES
 
 services:
@@ -92,21 +84,7 @@ services:
     ports:
       - ${NAVIDROME_PORT}:4533
 
-    # Navidrome has no *_FILE support: the Last.fm credentials are read from the
-    # mounted secrets at start-up and exported only for the navidrome process.
-    entrypoint:
-      - /bin/sh
-      - -c
-      - >-
-        export ND_LASTFM_APIKEY="$$(cat /run/secrets/last_fm_api_key)"
-        ND_LASTFM_SECRET="$$(cat /run/secrets/last_fm_shared_secret)";
-        exec /app/navidrome "$$@"
-      - navidrome
     command: ["--configfile", "/config/navidrome.yml"]
-
-    secrets:
-      - last_fm_api_key
-      - last_fm_shared_secret
 
     environment:
       - TZ=${TZ}
@@ -116,6 +94,8 @@ services:
       - ND_BASE_URL=${NAVIDROME_BASE_URL}
       - ND_ADDRESS=${NAVIDROME_IP}
       - ND_PORT=${NAVIDROME_PORT}
+      # Last.fm integration is on by default upstream; this module turns it off.
+      - ND_LASTFM_ENABLED=false
 
     volumes:
       - ${APPDATA_DIR}/navidrome/data/:/data/:rw
