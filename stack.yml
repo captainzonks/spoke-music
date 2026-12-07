@@ -14,7 +14,7 @@
 
 module:
   name: music
-  version: "2.0.0"
+  version: "2.0.1"
   description: "Music streaming and library management"
   author: "Matt Barham"
   license: MIT
